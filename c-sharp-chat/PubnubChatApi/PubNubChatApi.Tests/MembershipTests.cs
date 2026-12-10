@@ -227,6 +227,7 @@ public class MembershipTests
             return;
         }
         await Task.Delay(5000);
+        TestUtils.AssertOperation(await channel.GetMessageHistory("99999999999999999", "00000000000000000", 1));
         var unread = TestUtils.AssertOperation(await membership.GetUnreadMessagesCount());
         Assert.True(unread >= 1);
     }
