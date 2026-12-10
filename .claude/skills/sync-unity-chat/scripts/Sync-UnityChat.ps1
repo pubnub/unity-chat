@@ -77,7 +77,7 @@ $targets = @(Get-RelativeFiles $targetRoot '*.cs')
 $added = @($sources | Where-Object { $targets -notcontains $_ })
 $removed = @($targets | Where-Object { $sources -notcontains $_ })
 $changed = @($sources | Where-Object { $targets -contains $_ } | Where-Object {
-    (Read-Normalized (Join-Path $sourceRoot $_)) -ne (Read-Normalized (Get-TargetPath $_))
+    (Read-Normalized (Join-Path $sourceRoot $_)) -cne (Read-Normalized (Get-TargetPath $_))
 })
 
 $removedFolders = @()
